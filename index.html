@@ -430,7 +430,7 @@ html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden;touc
   <div id="pg" class="hide" aria-hidden="true"></div>
   <div id="br" class="hide">
     <div class="br-card">
-      <div class="br-h">Show remote (QLab) <span style="color:#8e8e93;font-weight:400">v62</span></div>
+      <div class="br-h">Show remote (QLab) <span style="color:#8e8e93;font-weight:400">v63</span></div>
       <div class="br-st" id="br-st">Not connected</div>
       <label class="br-l" for="br-host">Mac address (optional)</label>
       <input id="br-host" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" inputmode="decimal" placeholder="Leave blank: finds the Mac by itself">
@@ -520,7 +520,7 @@ html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden;touc
       pause(){if(!want)return;off=pos();kill();playing=false;want=false;fire('pause')},
       addEventListener:(k,f,x)=>et.addEventListener(k,f,x)};
     return P}
-  const ding=()=>{const a=audio();if(!a)return;const t=a.currentTime;[[1318.5,0],[1760,.12]].forEach(([f,d])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.35,t+d+.01);g.gain.exponentialRampToValueAtTime(.001,t+d+.6);o.connect(g).connect(a.destination);o.start(t+d);o.stop(t+d+.65)})};
+  const ding=()=>{const a=audio();if(!a)return;const go=()=>{const t=a.currentTime+.02;[[1318.5,0],[1760,.13]].forEach(([f,d])=>{const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.9,t+d+.01);g.gain.exponentialRampToValueAtTime(.001,t+d+.7);o.connect(g).connect(a.destination);o.start(t+d);o.stop(t+d+.75)})};if(a.state==='running')go();else a.resume().then(go,()=>{})};
 
   /* ---- badge + alert banner ---- */
   const setBadge=n=>{count=n;badge.textContent=n>99?'99+':n;badge.classList.remove('pop');void badge.offsetWidth;badge.classList.add('pop')};
